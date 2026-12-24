@@ -1,0 +1,12 @@
+{
+  "appId": "com.cap360.itsdoc",
+  "appName": "it's DOC",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#102b29"
+  }
+}
