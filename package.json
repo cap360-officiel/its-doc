@@ -1,0 +1,17 @@
+{
+  "name": "its-doc-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "it's DOC marketplace mobile app",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html styles.css script.js manifest.webmanifest sw.js www/ && mkdir -p www/assets && cp assets/app-icon.svg www/assets/"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/ios": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
