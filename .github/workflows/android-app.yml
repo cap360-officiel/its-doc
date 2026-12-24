@@ -14,7 +14,7 @@ on:
       - 'assets/**'
       - '.github/workflows/android-app.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -55,3 +55,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish public Android APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: "it's DOC — Application Android"
+          body: |
+            Première version installable de it's DOC pour Android.
+
+            Téléchargement direct : its-doc.apk
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
+          make_latest: true
