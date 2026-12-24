@@ -175,6 +175,7 @@ form?.addEventListener("submit",async event=>{
   let promptEvent = null;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (!button || standalone) return;
+  button.hidden = false;
   window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); promptEvent = event; button.hidden = false; });
   button.addEventListener('click', async () => {
     if (!promptEvent) { alert('Sur iPhone : ouvrez Partager dans Safari puis Sur l’écran d’accueil. Sur Android : menu du navigateur puis Installer l’application.'); return; }
