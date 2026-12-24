@@ -131,3 +131,9 @@ footer{background:#091f1e}
   .product-info p{font-size:8px;min-height:52px}
   .add-cart{font-size:8px}
 }
+
+
+/* Bouton d’installation de l’application */
+.install-app{border:0;cursor:pointer;font:800 11px 'DM Sans',sans-serif;padding:11px 15px;border-radius:6px}
+.install-app[hidden]{display:none!important}
+@media(max-width:650px){.install-app{width:100%;text-align:center}}
