@@ -2,7 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101522">
+<meta name="theme-color" content="#102b29">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="its DOC">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/app-icon.svg">
 <meta name="description" content="it's DOC à Dékon, Lomé : téléphones, accessoires, réparation, flashage, préservatifs, lubrifiants, bonnets et importation depuis la Chine.">
 <title>it's DOC — Boutique Tech & Services à Lomé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +21,7 @@
 <header class="site-header">
 <a class="brand" href="#accueil"><span class="brand-mark">D</span><span>it's <b>DOC</b><small>TECH · SHOP · SERVICES</small></span></a>
 <button class="menu" aria-label="Ouvrir le menu">☰</button>
-<nav><a href="#boutique">Boutique</a><a href="#services">Services</a><a href="#import">Import Chine</a><a href="#contact">Contact</a><a class="nav-cta" href="#demande">Commander ↗</a></nav>
+<nav><button id="install-app" class="nav-cta install-app" type="button" hidden>Installer l’application</button><a href="#boutique">Boutique</a><a href="#services">Services</a><a href="#import">Import Chine</a><a href="#contact">Contact</a><a class="nav-cta" href="#demande">Commander ↗</a></nav>
 </header>
 <main id="accueil">
 <section class="hero">
