@@ -165,3 +165,20 @@ form?.addEventListener("submit",async event=>{
   });
   render();
 })();
+
+// Installable app support
+(()=>{
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err)));
+  }
+  const button = document.querySelector('#install-app');
+  let promptEvent = null;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (!button || standalone) return;
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); promptEvent = event; button.hidden = false; });
+  button.addEventListener('click', async () => {
+    if (!promptEvent) { alert('Sur iPhone : ouvrez Partager dans Safari puis Sur l’écran d’accueil. Sur Android : menu du navigateur puis Installer l’application.'); return; }
+    promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; button.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { button.hidden = true; promptEvent = null; });
+})();
