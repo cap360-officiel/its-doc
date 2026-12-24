@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "it's DOC — Marketplace",
+  "short_name": "it's DOC",
+  "description": "La marketplace it's DOC : produits, services, commandes à Lomé et importation depuis la Chine.",
+  "lang": "fr",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#102b29",
+  "theme_color": "#102b29",
+  "categories": [
+    "shopping",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "./assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
