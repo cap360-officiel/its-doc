@@ -88,17 +88,33 @@ form?.addEventListener("submit",async event=>{
   const WHATSAPP_NUMBER="22879743654";
   let cart=[];
   try{cart=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");if(!Array.isArray(cart))cart=[];}catch(_){cart=[];}
-  const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(cart));}catch(_){};render();};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const save=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(cart));}catch(_){}render();};
+
+  // Ajouter un bouton panier à chaque fiche, y compris les préservatifs.
   document.querySelectorAll(".product-card").forEach(card=>{
-    const title=card.querySelector("h3")?.textContent?.trim();
     const info=card.querySelector(".product-info");
-    if(!title||!info||info.querySelector(".add-cart"))return;
-    const b=document.createElement("button");b.type="button";b.className="add-cart";b.textContent="Ajouter au panier +";
-    b.addEventListener("click",()=>{const found=cart.find(x=>x.name===title);if(found)found.quantity=Math.min(99,found.quantity+1);else cart.push({name:title,quantity:1});save();b.textContent="Ajouté ✓";setTimeout(()=>b.textContent="Ajouter au panier +",1200);});
-    info.appendChild(b);
+    const title=card.querySelector("h3")?.textContent?.trim();
+    if(!info||!title||info.querySelector(".add-cart"))return;
+    const button=document.createElement("button");
+    button.type="button";button.className="add-cart";button.textContent="Ajouter au panier +";
+    button.setAttribute("aria-label","Ajouter "+title+" au panier");
+    info.appendChild(button);
   });
-  const bar=document.createElement("button");bar.type="button";bar.className="cart-float";bar.setAttribute("aria-label","Ouvrir le panier");bar.addEventListener("click",openCart);document.body.appendChild(bar);
+  document.addEventListener("click",event=>{
+    const button=event.target.closest(".add-cart");
+    if(!button)return;
+    const title=button.closest(".product-card")?.querySelector("h3")?.textContent?.trim();
+    if(!title)return;
+    const found=cart.find(x=>x.name===title);
+    if(found)found.quantity=Math.min(99,found.quantity+1);else cart.push({name:title,quantity:1});
+    save();button.textContent="Ajouté ✓";
+    window.setTimeout(()=>{button.textContent="Ajouter au panier +";},1200);
+  });
+
+  const bar=document.createElement("button");
+  bar.type="button";bar.className="cart-float";bar.setAttribute("aria-label","Ouvrir le panier");
+  bar.addEventListener("click",openCart);document.body.appendChild(bar);
   const overlay=document.createElement("div");overlay.className="cart-overlay";overlay.hidden=true;
   overlay.innerHTML=`<section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
     <button class="cart-close" type="button" aria-label="Fermer">×</button>
@@ -117,9 +133,11 @@ form?.addEventListener("submit",async event=>{
   document.body.appendChild(overlay);
   const lines=overlay.querySelector(".cart-lines"),form=overlay.querySelector(".checkout-form"),feedback=overlay.querySelector(".cart-feedback");
   const close=()=>{overlay.hidden=true;document.body.classList.remove("cart-open");};
-  overlay.querySelector(".cart-close").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+  overlay.querySelector(".cart-close").addEventListener("click",close);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
   function render(){
-    const count=cart.reduce((n,x)=>n+x.quantity,0);bar.textContent="Panier · "+count+" article"+(count>1?"s":"");
+    const count=cart.reduce((n,x)=>n+x.quantity,0);
+    bar.textContent="Panier · "+count+" article"+(count>1?"s":"");
     if(!cart.length){lines.innerHTML="<p>Votre panier est vide. Ajoutez des articles depuis la boutique.</p>";return;}
     lines.innerHTML=cart.map((x,i)=>`<div class="cart-line"><div><b>${esc(x.name)}</b><small>Prix à confirmer sur WhatsApp</small></div><div class="cart-qty"><button type="button" data-dec="${i}" aria-label="Diminuer">−</button><span>${x.quantity}</span><button type="button" data-inc="${i}" aria-label="Augmenter">+</button><button type="button" data-del="${i}" aria-label="Retirer">×</button></div></div>`).join("");
     lines.querySelectorAll("[data-dec]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dec;cart[i].quantity--;if(cart[i].quantity<=0)cart.splice(i,1);save();}));
@@ -128,23 +146,19 @@ form?.addEventListener("submit",async event=>{
   }
   function openCart(){overlay.hidden=false;document.body.classList.add("cart-open");render();}
   form.addEventListener("submit",e=>{
-    e.preventDefault();if(!cart.length){feedback.textContent="Ajoutez au moins un article.";return;}
+    e.preventDefault();
+    if(!cart.length){feedback.textContent="Ajoutez au moins un article.";return;}
     const fd=new FormData(form);
-    const items=cart.map((x,i)=>(i+1)+". "+x.name+" — quantité : "+x.quantity).join("\n");
+    const items=cart.map((x,i)=>(i+1)+". "+x.name+" — quantité : "+x.quantity).join("\\n");
     const message=[
-      "Bonjour it's DOC, je souhaite passer une commande.",
-      "",
-      "ARTICLES :",
-      items,
-      "",
+      "Bonjour it's DOC, je souhaite passer une commande.","","ARTICLES :",items,"",
       "Nom : "+String(fd.get("customer_name")).trim(),
       "Téléphone : "+String(fd.get("phone")).trim(),
       "Adresse de livraison : "+String(fd.get("address")).trim(),
       "Précisions : "+(String(fd.get("notes")||"").trim()||"Aucune"),
-      "Mode de paiement souhaité : "+String(fd.get("payment")),
-      "",
+      "Mode de paiement souhaité : "+String(fd.get("payment")),"",
       "Merci de me confirmer la disponibilité, les prix et les frais de livraison."
-    ].join("\n");
+    ].join("\\n");
     const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
     feedback.textContent="Ouverture de WhatsApp avec votre commande préremplie…";
     window.location.href=url;
