@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cap360-officiel.github.io/its-doc/sitemap.xml
