@@ -36,3 +36,55 @@ footer{background:#070b13}
 @media(max-width:800px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card:last-child{grid-column:1/-1}.section-head{gap:22px}}
 @media(max-width:650px){.site-header,.topline,.hero,.ticker,.shop-section,.service-section,.privacy-band,.request-section,footer{padding-left:5%;padding-right:5%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-image{height:clamp(135px,42vw,190px)}.filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:7px}.filter{white-space:nowrap}.service-grid{grid-template-columns:1fr}.service-card:last-child{grid-column:auto}.section-head>p{max-width:100%}}
 @media(max-width:370px){.product-grid{grid-template-columns:1fr}.product-image{height:210px}.hero h1{font-size:39px}}
+
+/* it's DOC signature marketplace palette: petrol green, warm sand, lime and terracotta */
+:root{--bg:#102b29;--panel:#193b37;--ink:#f7f0e4;--muted:#c0c9bd;--line:#35564f;--orange:#d66b4d;--cyan:#d9e66c;--paper:#efe6d6}
+body{background:#102b29;color:#f7f0e4}
+.topline{background:#0a201f;color:#d4dfd4}
+.topline a{color:#d9e66c}
+.site-header{background:#12312e;border-bottom:1px solid #41635a}
+.brand-mark{background:#d9e66c;color:#17332f}
+nav a{color:#f4ecdf}
+nav a:hover{color:#d9e66c}
+.nav-cta,.primary{background:#d66b4d;color:#fff4e8}
+.primary:hover{background:#e17c5e}
+.kicker{color:#d9e66c}
+.hero{background:radial-gradient(ellipse at 78% 45%,#315b50 0%,#183b36 46%,#102b29 100%)}
+.hero h1 em,h2 em{color:#d9e66c}
+.hero-tag{background:#e9dfcc;color:#18342f;border:1px solid #d9e66c}
+.hero-tag span{color:#53665a}
+.hero-orbit{background:linear-gradient(145deg,#426b5b,#193d37);border-color:#73917b}
+.ticker{background:#d9e66c;color:#19352f;border:0}
+.ticker b{color:#c45e43}
+.shop-section{background:#102b29}
+.section-head>p{color:#c0c9bd}
+.searchbox{background:#f0e8d9;border:1px solid #d9e66c;color:#25443c}
+.searchbox input{color:#18342f}
+.searchbox input::placeholder{color:#6e7c6d}
+.filter{border-color:#58736a;color:#e9e3d6}
+.filter.active,.filter:hover{background:#d9e66c;border-color:#d9e66c;color:#18342f}
+.product-card{background:#f0e8d9;color:#1c342f;border:1px solid #d2c8b5;border-radius:4px;box-shadow:0 7px 22px #071a1833}
+.product-card:hover{border-color:#d9e66c;transform:translateY(-5px)}
+.product-info small{color:#b9563c}
+.product-info h3{color:#1b342f}
+.product-info p{color:#58685e}
+.product-info a{color:#1a675d}
+.product-label{background:#193a34;color:#f7f0e4}
+.catalog-note{color:#bdc9bc}
+.service-section{background:#183a35;color:#f7f0e4}
+.service-section .section-head>p{color:#c0c9bd}
+.service-card{background:#efe6d6;color:#1a342e;border:1px solid #d4c8b4;border-radius:4px;box-shadow:0 12px 30px #071a1840}
+.service-card p{color:#58685e}
+.service-card a{color:#17665b}
+.service-card small{color:#b9563c}
+.privacy-band{background:linear-gradient(110deg,#3b3330,#203d37);border-top:1px solid #5a6956;border-bottom:1px solid #5a6956}
+.request-section{background:#102b29}
+.request-section form{background:#193b37;border-color:#45645a}
+.request-section input,.request-section select,.request-section textarea{background:#0c2422;border-color:#527066;color:#f7f0e4}
+.request-section label{color:#f1e8d8}
+footer{background:#091f1e}
+.footer-main>div b{color:#d9e66c}
+.copyright{border-color:#35564f}
+.hero-points{color:#d0d9ce}
+.ghost{border-color:#8ca398;color:#f7f0e4}
+@media(max-width:650px){nav{background:#12312e}.shop-section,.service-section,.request-section{background:#102b29}.service-section{background:#183a35}}
